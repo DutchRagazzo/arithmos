@@ -1,17 +1,13 @@
-#ifndef HISTORICO_H
-#define HISTORICO_H
+#ifndef historico_h
+#define historico_h
 
-void registrarResultado(char transformacoes[][40],
-                        double entradas[],
-                        char resultados[][200],
-                        int *quantidade,
-                        char transformacao[],
-                        double entrada,
-                        char resultado[]);
+#include "tipos.h"
 
-void exibirRelatorio(char transformacoes[][40],
-                     double entradas[],
-                     char resultados[][200],
-                     int quantidade);
+const char *nomeTransformacao(TipoTransformacao tipo);
+int converterTipo(const char nome[], TipoTransformacao *tipo);
+
+void registrarResultado(Registro registros[], int *quantidade, const Registro *novo);
+
+void exibirRelatorio(const char titulo[], const Registro registros[], int quantidade);
 
 #endif

@@ -1,0 +1,3 @@
+2
+Euler;290;Transformacoes aritmeticas e trigonometricas de Euler para N = 290.0000
+Primos;100;Foram encontrados os primeiros 100 primos

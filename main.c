@@ -1,22 +1,21 @@
 #include <stdio.h>
+#include "tipos.h"
 #include "entrada.h"
 #include "euler.h"
 #include "primo.h"
 #include "historico.h"
+#include "arquivo.h"
 
-int main() {
+int main(void) {
 
-    int opcao;
+    OpcaoMenu opcao;
     int quantidadeRegistros = 0;
 
-    // Vetores que armazenam os quatro registros
-    char transformacoes[4][40] = {{0}};
-    double entradas[4] = {0};
-    char resultados[4][200] = {{0}};
+    // Vetor de structs que armazena os registros
+    Registro registros[MAX_REGISTROS];
 
-    // Variaveis temporarias para os resultados
-    char resultadoAtual[200];
-    double entradaAtual;
+    // Registro temporario preenchido pelas transformacoes
+    Registro registroAtual;
 
     do {
 
@@ -26,63 +25,49 @@ int main() {
 
         switch (opcao) {
 
-            case 1:
+            case OP_EULER:
 
-                if (quantidadeRegistros < 4) {
-                    if (executarEuler(resultadoAtual, &entradaAtual)) {
-                        registrarResultado(
-                            transformacoes,
-                            entradas,
-                            resultados,
-                            &quantidadeRegistros,
-                            "Euler",
-                            entradaAtual,
-                            resultadoAtual
-                        );
+                if (quantidadeRegistros < MAX_REGISTROS) {
+                    if (executarEuler(&registroAtual)) {
+                        registrarResultado(registros, &quantidadeRegistros, &registroAtual);
                     }
                 } else {
-                    printf("Limite de quatro registros atingido!\\n");
+                    printf("Limite de %d registros atingido!\n", MAX_REGISTROS);
                 }
 
                 break;
 
-            case 2:
+            case OP_PRIMOS:
 
-                if (quantidadeRegistros < 4) {
-                    if (executarPrimo(resultadoAtual, &entradaAtual)) {
-                        registrarResultado(
-                            transformacoes,
-                            entradas,
-                            resultados,
-                            &quantidadeRegistros,
-                            "Primos",
-                            entradaAtual,
-                            resultadoAtual
-                        );
+                if (quantidadeRegistros < MAX_REGISTROS) {
+                    if (executarPrimo(&registroAtual)) {
+                        registrarResultado(registros, &quantidadeRegistros, &registroAtual);
                     }
                 } else {
-                    printf("Limite de quatro registros atingido!\\n");
+                    printf("Limite de %d registros atingido!\n", MAX_REGISTROS);
                 }
 
                 break;
 
-            case 3:
+            case OP_HISTORICO:
 
-                exibirRelatorio(
-                    transformacoes,
-                    entradas,
-                    resultados,
-                    quantidadeRegistros
-                );
+                exibirRelatorio("HISTORICO DO ARITHMOS", registros, quantidadeRegistros);
 
                 break;
 
-            case 4:
+            case OP_SALVAR_ARQUIVO:
 
-                printf("Fibonacci sera implementada posteriormente.\n");
+                salvarDadosArquivo(registros, quantidadeRegistros);
+
                 break;
 
-            case 0:
+            case OP_CARREGAR_ARQUIVO:
+
+                lerExibirArquivo(registros, &quantidadeRegistros);
+
+                break;
+
+            case OP_SAIR:
 
                 printf("Encerrando o Arithmos...\n");
                 break;
@@ -93,7 +78,7 @@ int main() {
                 break;
         }
 
-    } while (opcao != 0);
+    } while (opcao != OP_SAIR);
 
     return 0;
 }

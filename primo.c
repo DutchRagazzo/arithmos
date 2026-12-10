@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include "primo.h"
 #include "entrada.h"
-int ehPrimo(int numero) {
+
+// Retorna 1 para numeros primos e 0 para numeros nao primos
+int verificadorPrimo(int numero) {
 
     // Numeros menores ou iguais a 1 nao sao primos
     if (numero <= 1) {
@@ -29,12 +31,13 @@ int ehPrimo(int numero) {
     return 1;
 }
 
-// Encontra o proximo numero primo
+// Encontra o proximo numero primo depois de "numero"
+// (agora recebe o valor, e nao um ponteiro, e devolve o resultado)
 int proximoPrimo(int numero) {
 
     numero++;
 
-    while (!ehPrimo(numero)) {
+    while (!verificadorPrimo(numero)) {
         numero++;
     }
 
@@ -42,7 +45,7 @@ int proximoPrimo(int numero) {
 }
 
 // Funcao mae da transformacao de primos
-int executarPrimo(char resultado[], double *entrada) {
+int executarPrimo(Registro *registro) {
 
     int opcao;
     int numero;
@@ -56,8 +59,11 @@ int executarPrimo(char resultado[], double *entrada) {
     printf("Escolha uma opcao: ");
 
     if (scanf("%d", &opcao) != 1) {
+        limparBufferEntrada();
+        printf("Opcao invalida!\n");
         return 0;
     }
+    limparBufferEntrada();
 
     // Verifica se um numero especifico e primo
     if (opcao == 1) {
@@ -69,19 +75,20 @@ int executarPrimo(char resultado[], double *entrada) {
             return 0;
         }
 
-        *entrada = numero;
+        registro->tipo = TRANSF_PRIMOS;
+        registro->entrada = numero;
 
-        if (ehPrimo(numero)) {
+        if (verificadorPrimo(numero)) {
 
             printf("%d e um numero primo.\n", numero);
 
-            snprintf(resultado, 200, "%d e um numero primo", numero);
-                     
+            snprintf(registro->resultado, TAM_RESULTADO, "%d e um numero primo", numero);
+
         } else {
 
             printf("%d nao e um numero primo.\n", numero);
 
-            snprintf(resultado, 200,
+            snprintf(registro->resultado, TAM_RESULTADO,
                      "%d nao e um numero primo", numero);
         }
 
@@ -99,7 +106,8 @@ int executarPrimo(char resultado[], double *entrada) {
             return 0;
         }
 
-        *entrada = numero;
+        registro->tipo = TRANSF_PRIMOS;
+        registro->entrada = numero;
 
         printf("\nOs primeiros %d numeros primos sao:\n", numero);
 
@@ -117,7 +125,7 @@ int executarPrimo(char resultado[], double *entrada) {
 
         printf("\n");
 
-        snprintf(resultado, 200,
+        snprintf(registro->resultado, TAM_RESULTADO,
                  "Foram encontrados os primeiros %d primos",
                  numero);
 
